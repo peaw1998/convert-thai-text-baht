@@ -12,6 +12,7 @@ func main() {
 		decimal.NewFromFloat(1234),
 		decimal.NewFromFloat(33333.75),
 		decimal.NewFromFloat(21.01),
+		decimal.NewFromFloat(10000001.00),
 	}
 
 	for _, input := range inputs {
@@ -20,8 +21,16 @@ func main() {
 		// แบ่ง part จำนวนเต็ม และ ทศนิยม
 		intStr, fracStr := convert.SplitPart(input.String())
 
+		// กรณีมากกว่า 9999999 บาท
+		result := ""
+		if input.IntPart() > 9999999 {
+			intStr = "9999999"
+			fracStr = ""
+			result += "มากกว่า "
+		}
+
 		// ส่วนของจำนวนเต็ม แปลงเป็นภาษาไทย
-		result := convert.ConvertToThaiText(intStr)
+		result += convert.ConvertToThaiText(intStr)
 		result += "บาท"
 
 		// ส่วนของทศนิยม แปลงเป็นภาษาไทย
